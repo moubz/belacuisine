@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ==================== SEO META ==================== -->
+    <title>Béla Cuisine | Recettes Africaines Premium</title>
+    <meta name="description" content="Découvrez les meilleures recettes africaines : Attiéké, Mafé, Thiéboudienne, Kedjenou et bien plus. Cuisinez comme un chef avec Béla Cuisine.">
+    <meta name="keywords" content="recettes africaines, cuisine africaine, attiéké, mafé, thiéboudienne, kedjenou, poulet DG, cuisine ivoirienne, cuisine sénégalaise, cuisine camerounaise">
+    <meta name="author" content="Béla Cuisine">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.belacuisine.ci/">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Béla Cuisine | Recettes Africaines Premium">
+    <meta property="og:description" content="Découvrez les meilleures recettes africaines. Cuisinez comme un chef avec Béla Cuisine.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.belacuisine.ci/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=630&fit=crop">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Béla Cuisine">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Béla Cuisine | Recettes Africaines Premium">
+    <meta name="twitter:description" content="Découvrez les meilleures recettes africaines. Cuisinez comme un chef avec Béla Cuisine.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&h=630&fit=crop">
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Béla Cuisine",
+            "url": "https://www.belacuisine.ci",
+            "description": "Plateforme de recettes africaines premium",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://www.belacuisine.ci/recherche?q={search_term_string}",
+                "query-input": "required name=search_term_string"
+            }
+        }
+    </script>
+    <!-- ==================== BOOTSTRAP 5 CDN ==================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== VARIABLES & RESET ==================== */
+        :root {
+            --vert-fonce: #1B5E20;
+            --vert-clair: #2E7D32;
+            --vert-tres-clair: #4CAF50;
+            --orange: #F57C00;
+            --orange-hover: #E65100;
+            --orange-clair: #FFF3E0;
+            --beige: #FFF8E7;
+            --beige-fonce: #F5E6CC;
+            --blanc: #FFFFFF;
+            --gris-tres-clair: #FAFAFA;
+            --gris-clair: #F5F5F5;
+            --gris: #E0E0E0;
+            --gris-fonce: #616161;
+            --noir-doux: #212121;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--blanc);
+            color: var(--noir-doux);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 12px 0;
+            transition: var(--transition);
+            z-index: 1030;
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+            padding: 8px 0;
+        }
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--vert-fonce) !important;
+            letter-spacing: -0.03em;
+        }
+        .navbar-brand .brand-icon {
+            color: var(--orange);
+            font-size: 1.8rem;
+            margin-right: 4px;
+            vertical-align: -3px;
+        }
+        .navbar-nav .nav-link {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--noir-doux) !important;
+            padding: 10px 16px !important;
+            border-radius: 50px;
+            transition: var(--transition);
+            margin: 0 2px;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--orange) !important;
+            background: var(--orange-clair);
+        }
+        .btn-nav {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 22px;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+        .btn-nav-outline {
+            border: 2px solid var(--vert-fonce);
+            color: var(--vert-fonce);
+            background: transparent;
+        }
+        .btn-nav-outline:hover {
+            background: var(--vert-fonce);
+            color: var(--blanc);
+        }
+        .btn-nav-solid {
+            background: var(--orange);
+            color: var(--blanc);
+            border: 2px solid var(--orange);
+        }
+        .btn-nav-solid:hover {
+            background: var(--orange-hover);
+            border-color: var(--orange-hover);
+            color: var(--blanc);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 124, 0, 0.35);
+        }
+
+        /* ==================== HERO ==================== */
+        .hero-section {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(160deg, #FFF8E7 0%, #FFF 40%, #FFF3E0 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -120px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245, 124, 0, 0.10) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(27, 94, 32, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-img-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-img {
+            width: 100%;
+            max-width: 540px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            transition: transform 0.5s ease;
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+        .hero-img:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+        .hero-floating-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--blanc);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+            animation: floatBadge 4s ease-in-out infinite;
+        }
+        @keyframes floatBadge {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+        .hero-floating-badge .badge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-clair);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--orange);
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+        }
+        .hero-title .accent {
+            color: var(--orange);
+            position: relative;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gris-fonce);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        .btn-hero {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: 50px;
+            transition: var(--transition);
+            letter-spacing: 0.01em;
+        }
+        .btn-hero-primary {
+            background: var(--orange);
+            color: var(--blanc);
+            border: none;
+            box-shadow: 0 6px 24px rgba(245, 124, 0, 0.35);
+        }
+        .btn-hero-primary:hover {
+            background: var(--orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px rgba(245, 124, 0, 0.45);
+            color: var(--blanc);
+        }
+        .btn-hero-outline {
+            background: transparent;
+            color: var(--vert-fonce);
+            border: 2.5px solid var(--vert-fonce);
+        }
+        .btn-hero-outline:hover {
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== SECTION TITLES ==================== */
+        .section-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--gris-fonce);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* ==================== STATS ==================== */
+        .stats-section {
+            background: var(--vert-fonce);
+            padding: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .stat-card {
+            text-align: center;
+            color: var(--blanc);
+            padding: 20px;
+        }
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        /* ==================== RECIPE CARDS ==================== */
+        .recipe-card {
+            border: none;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            background: var(--blanc);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+        }
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .recipe-card .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .recipe-card:hover .card-img-top {
+            transform: scale(1.06);
+        }
+        .recipe-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--orange);
+            color: var(--blanc);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            z-index: 2;
+            letter-spacing: 0.03em;
+        }
+        .recipe-difficulty {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--noir-doux);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 50px;
+            z-index: 2;
+        }
+        .recipe-meta {
+            font-size: 0.85rem;
+            color: var(--gris-fonce);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-recipe {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            border: none;
+            transition: var(--transition);
+        }
+        .btn-recipe:hover {
+            background: var(--orange);
+            color: var(--blanc);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== CATEGORY CARDS ==================== */
+        .category-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 1/1;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            transition: var(--transition);
+        }
+        .category-overlay h5 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonial-card {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--gris);
+            position: relative;
+        }
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        .testimonial-card .quote-icon {
+            font-size: 2.5rem;
+            color: var(--orange);
+            opacity: 0.5;
+            line-height: 1;
+        }
+        .testimonial-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--orange);
+        }
+
+        /* ==================== FAQ ==================== */
+        .accordion-button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--vert-fonce);
+            background: var(--blanc);
+            border-radius: var(--radius-sm) !important;
+        }
+        .accordion-button:not(.collapsed) {
+            background: var(--orange-clair);
+            color: var(--orange);
+            box-shadow: none;
+        }
+        .accordion-button:focus {
+            box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.2);
+        }
+        .accordion-item {
+            border: 1px solid var(--gris);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        /* ==================== NEWSLETTER ==================== */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--vert-fonce) 0%, #1a3c1a 100%);
+            border-radius: var(--radius-xl);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter-section::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background: rgba(245, 124, 0, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .newsletter-input {
+            border-radius: 50px;
+            padding: 14px 22px;
+            border: 2px solid transparent;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+        .newsletter-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 5px rgba(245, 124, 0, 0.1);
+            outline: none;
+        }
+        .btn-newsletter {
+            border-radius: 50px;
+            padding: 14px 30px;
+            background: var(--orange);
+            color: var(--blanc);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-newsletter:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(245, 124, 0, 0.4);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer-section {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 60px 0 20px;
+        }
+        .footer-section h5 {
+            color: var(--blanc);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .footer-section a {
+            color: #aaa;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .footer-section a:hover {
+            color: var(--orange);
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            color: #ccc;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            background: var(--orange);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* ==================== BACK TO TOP ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--orange);
+            color: var(--blanc);
+            border: none;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--orange-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(245, 124, 0, 0.4);
+        }
+
+        /* ==================== PAGE SECTIONS (SPA) ==================== */
+        .page-section {
+            display: none;
+            animation: fadeSlideIn 0.5s ease forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== AOS (Animate on Scroll) ==================== */
+        .aos-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .aos-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== DETAIL RECIPE ==================== */
+        .detail-hero-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+        }
+        .ingredient-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--gris);
+            font-size: 0.95rem;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .step-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--orange);
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .comment-card {
+            background: var(--gris-tres-clair);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .comment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            .hero-section {
+                min-height: auto;
+                padding: 120px 0 60px;
+                text-align: center;
+            }
+            .hero-img {
+                max-width: 100%;
+                margin-top: 30px;
+            }
+            .hero-floating-badge {
+                left: 10px;
+                bottom: -10px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            .newsletter-section {
+                padding: 40px 20px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            .btn-hero {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .recipe-card .card-img-top {
+                height: 180px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .detail-hero-img {
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="navigateTo('home')" aria-label="Béla Cuisine - Accueil">
+                <i class="bi bi-egg-fried brand-icon"></i>Béla<span style="color:#F57C00;">Cuisine</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#" onclick="navigateTo('home')" data-page="home">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('recipes')" data-page="recipes">Recettes</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('categories')" data-page="categories">Catégories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('about')" data-page="about">À propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="navigateTo('contact')" data-page="contact">Contact</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-nav btn-nav-outline" onclick="navigateTo('login')" aria-label="Se connecter">Connexion</button>
+                <button class="btn btn-nav btn-nav-solid" onclick="navigateTo('register')" aria-label="S'inscrire">Inscription</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main id="mainContent">
+
+    <!-- ========== PAGE ACCUEIL ========== -->
+    <section class="page-section active" id="page-home" aria-labelledby="homeTitle">
+
+        <!-- Hero -->
+        <section class="hero-section" aria-labelledby="heroTitle">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="section-label">🍽️ Plateforme Premium</span>
+                        <h1 class="hero-title" id="heroTitle">
+                            <span class="accent">Béla</span> Cuisine
+                        </h1>
+                        <p class="hero-subtitle mt-3">
+                            Découvrez les meilleures recettes africaines, authentiques et savoureuses. De l'Attiéké ivoirien au Thiéboudienne sénégalais, cuisinez comme un chef.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <button class="btn btn-hero btn-hero-primary" onclick="navigateTo('recipes')">
+                                <i class="bi bi-book me-2"></i>Découvrir les recettes
+                            </button>
+                            <button class="btn btn-hero btn-hero-outline" onclick="navigateTo('register')">
+                                <i class="bi bi-person-plus me-2"></i>Commencer
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=450&fit=crop&q=80"
+                            alt="Plat africain traditionnel" class="hero-img" loading="eager" width="540" height="405">
+                            <div class="hero-floating-badge" aria-label="Note moyenne">
+                                <div class="badge-icon">⭐</div>
+                                <div>
+                                    <strong style="font-size:1.1rem;">4.9/5</strong><br>
+                                    <small style="color:#666;">+5000 avis</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section" aria-label="Statistiques">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="200">0</div>
+                            <div class="stat-label">Recettes</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="15000">0</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="50">0</div>
+                            <div class="stat-label">Pays</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="98">0</div>
+                            <div class="stat-label">% Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recettes populaires -->
+        <section class="py-5" aria-labelledby="popularTitle">
+            <div class="container py-4">
+                <div class="text-center">
+                    <span class="section-label">🔥 Les incontournables</span>
+                    <h2 class="section-title" id="popularTitle">Recettes Populaires</h2>
+                    <p class="section-desc">Les plats les plus appréciés par notre communauté de gourmets.</p>
+                </div>
+                <div class="row g-4" id="popularRecipesContainer">
+                    <!-- Rempli par JS -->
+                </div>
+                <div class="text-center mt-4">
+                    <button class="btn btn-hero btn-hero-primary" onclick="navigateTo('recipes')">
+                        Voir toutes les recettes <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catégories -->
+        <section class="py-5 bg-light" aria-labelledby="catHomeTitle">
+            <div class="container py-4">
+                <div class="text-center">
+                    <span class="section-label">📂 Explorer</span>
+                    <h2 class="section-title" id="catHomeTitle">Catégories</h2>
+                    <p class="section-desc">Parcourez nos recettes par catégorie pour trouver l'inspiration.</p>
+                </div>
+                <div class="row g-3" id="homeCategoriesContainer">
+                    <!-- Rempli par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Avantages -->
+        <section class="py-5" aria-labelledby="advantagesTitle">
+            <div class="container py-4">
+                <div class="text-center">
+                    <span class="section-label">✨ Pourquoi nous choisir</span>
+                    <h2 class="section-title" id="advantagesTitle">Nos Avantages</h2>
+                </div>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-4 text-center aos-hidden">
+                        <div style="font-size:3rem;color:var(--orange);">📝</div>
+                        <h5 class="fw-bold mt-2">Recettes Authentiques</h5>
+                        <p class="text-muted">Des recettes transmises de génération en génération, testées et approuvées.</p>
+                    </div>
+                    <div class="col-md-4 text-center aos-hidden">
+                        <div style="font-size:3rem;color:var(--orange);">🎥</div>
+                        <h5 class="fw-bold mt-2">Vidéos Pas à Pas</h5>
+                        <p class="text-muted">Chaque recette est accompagnée d'une vidéo pour vous guider.</p>
+                    </div>
+                    <div class="col-md-4 text-center aos-hidden">
+                        <div style="font-size:3rem;color:var(--orange);">📱</div>
+                        <h5 class="fw-bold mt-2">100% Mobile</h5>
+                        <p class="text-muted">Cuisinez avec votre téléphone ou tablette, où que vous soyez.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Témoignages -->
+        <section class="py-5 bg-light" aria-labelledby="testimonialsTitle">
+            <div class="container py-4">
+                <div class="text-center">
+                    <span class="section-label">💬 Avis de la communauté</span>
+                    <h2 class="section-title" id="testimonialsTitle">Témoignages</h2>
+                </div>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-4 aos-hidden">
+                        <div class="testimonial-card">
+                            <div class="quote-icon">❝</div>
+                            <p class="mt-2">"J'ai retrouvé le goût authentique du Mafé de ma grand-mère. Béla Cuisine est une pépite !"</p>
+                            <div class="d-flex align-items-center gap-3 mt-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&q=80" alt="Fatou K." class="testimonial-avatar" loading="lazy">
+                                <div><strong>Fatou K.</strong><br><small class="text-muted">Abidjan, Côte d'Ivoire</small></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 aos-hidden">
+                        <div class="testimonial-card">
+                            <div class="quote-icon">❝</div>
+                            <p class="mt-2">"Le Thiéboudienne est incroyable ! Mon mari ne jure plus que par vos recettes. Merci !"</p>
+                            <div class="d-flex align-items-center gap-3 mt-3">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&q=80" alt="Aminata S." class="testimonial-avatar" loading="lazy">
+                                <div><strong>Aminata S.</strong><br><small class="text-muted">Dakar, Sénégal</small></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 aos-hidden">
+                        <div class="testimonial-card">
+                            <div class="quote-icon">❝</div>
+                            <p class="mt-2">"Enfin un site qui met en valeur la cuisine africaine avec autant d'élégance. Bravo !"</p>
+                            <div class="d-flex align-items-center gap-3 mt-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&q=80" alt="Jean-Marc B." class="testimonial-avatar" loading="lazy">
+                                <div><strong>Jean-Marc B.</strong><br><small class="text-muted">Douala, Cameroun</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-5" aria-labelledby="faqTitle">
+            <div class="container py-4" style="max-width:800px;">
+                <div class="text-center">
+                    <span class="section-label">❓ Questions fréquentes</span>
+                    <h2 class="section-title" id="faqTitle">FAQ</h2>
+                </div>
+                <div class="accordion mt-4" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Comment sont sélectionnées les recettes ?</button></h3>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Toutes nos recettes sont testées et validées par des chefs africains reconnus avant publication.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">L'inscription est-elle gratuite ?</button></h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Oui, l'inscription est 100% gratuite et vous donne accès à toutes les recettes.</div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Puis-je proposer mes propres recettes ?</button></h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Absolument ! Une fois inscrit, vous pouvez soumettre vos recettes pour qu'elles soient publiées.</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="py-5" aria-labelledby="newsletterTitle">
+            <div class="container">
+                <div class="newsletter-section text-center text-white">
+                    <h3 id="newsletterTitle" class="fw-bold mb-2">📬 Restez informé</h3>
+                    <p class="mb-4" style="opacity:0.9;">Recevez chaque semaine nos meilleures recettes directement dans votre boîte mail.</p>
+                    <form class="d-flex flex-wrap gap-2 justify-content-center" onsubmit="event.preventDefault(); alert('Merci pour votre inscription ! (Simulation)')">
+                        <input type="email" class="newsletter-input" placeholder="votre@email.com" required aria-label="Adresse email" style="min-width:260px;">
+                        <button type="submit" class="btn-newsletter">S'inscrire <i class="bi bi-send ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <!-- ========== PAGE RECETTES ========== -->
+    <section class="page-section" id="page-recipes" aria-labelledby="recipesTitle">
+        <div class="container py-5" style="padding-top:120px !important;">
+            <div class="text-center mb-4">
+                <span class="section-label">📖 Toutes nos recettes</span>
+                <h2 class="section-title" id="recipesTitle">Recettes Africaines</h2>
+                <p class="section-desc">Parcourez notre collection de {{recipeCount}} recettes authentiques.</p>
+                <!-- Filtres -->
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="recipeFilters">
+                    <button class="btn btn-sm btn-outline-success rounded-pill active" data-filter="all">Toutes</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" data-filter="ivoirienne">🇨🇮 Ivoirienne</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" data-filter="senegalaise">🇸🇳 Sénégalaise</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" data-filter="camerounaise">🇨🇲 Camerounaise</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" data-filter="togolaise">🇹🇬 Togolaise</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" data-filter="beninoise">🇧🇯 Béninoise</button>
+                </div>
+            </div>
+            <div class="row g-4" id="allRecipesContainer">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE DETAIL RECETTE ========== -->
+    <section class="page-section" id="page-recipe-detail" aria-labelledby="detailTitle">
+        <div class="container py-5" style="padding-top:120px !important;" id="recipeDetailContent">
+            <!-- Rempli dynamiquement par JS -->
+        </div>
+    </section>
+
+    <!-- ========== PAGE CATEGORIES ========== -->
+    <section class="page-section" id="page-categories" aria-labelledby="catPageTitle">
+        <div class="container py-5" style="padding-top:120px !important;">
+            <div class="text-center mb-4">
+                <span class="section-label">📂 Explorer</span>
+                <h2 class="section-title" id="catPageTitle">Toutes les Catégories</h2>
+            </div>
+            <div class="row g-4" id="allCategoriesContainer">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE À PROPOS ========== -->
+    <section class="page-section" id="page-about" aria-labelledby="aboutTitle">
+        <div class="container py-5" style="padding-top:120px !important; max-width:900px;">
+            <div class="text-center mb-4">
+                <span class="section-label">👩‍🍳 Notre histoire</span>
+                <h2 class="section-title" id="aboutTitle">À propos de Béla Cuisine</h2>
+            </div>
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&h=400&fit=crop&q=80" alt="Cuisine africaine" class="detail-hero-img mb-4" loading="lazy" style="max-height:350px;">
+            <p><strong>Béla Cuisine</strong> est née de la passion pour la gastronomie africaine. Notre mission est de faire rayonner les saveurs authentiques du continent auprès du monde entier.</p>
+            <p>Fondée en 2020 par une équipe de chefs et de passionnés, notre plateforme rassemble aujourd'hui plus de 200 recettes issues de 15 pays africains. Chaque recette est soigneusement testée et photographiée pour vous offrir une expérience culinaire exceptionnelle.</p>
+            <blockquote class="blockquote p-4 my-4" style="background:var(--beige);border-radius:var(--radius-md);border-left:5px solid var(--orange);">
+                <p class="mb-1 fst-italic">"La cuisine africaine est un trésor à partager. Chaque plat raconte une histoire."</p>
+                <footer class="blockquote-footer mt-2">Awa Koné, <cite>Fondatrice de Béla Cuisine</cite></footer>
+            </blockquote>
+            <p>Nous collaborons avec des grands-mères, des chefs étoilés et des foodies passionnés pour vous proposer le meilleur de la cuisine africaine, dans un écrin numérique élégant et facile à utiliser.</p>
+        </div>
+    </section>
+
+    <!-- ========== PAGE CONTACT ========== -->
+    <section class="page-section" id="page-contact" aria-labelledby="contactTitle">
+        <div class="container py-5" style="padding-top:120px !important;">
+            <div class="text-center mb-4">
+                <span class="section-label">📞 Nous joindre</span>
+                <h2 class="section-title" id="contactTitle">Contact</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="p-4 rounded-4 shadow-sm" style="background:var(--beige);">
+                        <h5 class="fw-bold"><i class="bi bi-geo-alt-fill text-orange me-2" style="color:var(--orange);"></i>Adresse</h5>
+                        <p class="text-muted">Cocody, Rue des Jardins, Abidjan, Côte d'Ivoire</p>
+                        <h5 class="fw-bold mt-3"><i class="bi bi-telephone-fill me-2" style="color:var(--orange);"></i>Téléphone</h5>
+                        <p class="text-muted">+225 07 89 01 23 45</p>
+                        <h5 class="fw-bold mt-3"><i class="bi bi-envelope-fill me-2" style="color:var(--orange);"></i>Email</h5>
+                        <p class="text-muted">contact@belacuisine.ci</p>
+                        <!-- Carte simulée -->
+                        <div class="rounded-3 mt-3 p-4 text-center" style="background:#e0e0e0;min-height:180px;display:flex;align-items:center;justify-content:center;">
+                            <span class="text-muted">📍 Google Map (simulée) — Cocody, Abidjan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <form onsubmit="event.preventDefault(); alert('Message envoyé ! (Simulation)')" class="p-4 rounded-4 shadow-sm bg-white">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label fw-semibold">Nom complet</label>
+                            <input type="text" class="form-control rounded-pill" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control rounded-pill" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label fw-semibold">Message</label>
+                            <textarea class="form-control rounded-4" id="contactMessage" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-hero btn-hero-primary w-100">Envoyer <i class="bi bi-send ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PAGE CONNEXION ========== -->
+    <section class="page-section" id="page-login" aria-labelledby="loginTitle">
+        <div class="container py-5" style="padding-top:140px !important; max-width:500px;">
+            <div class="text-center mb-4">
+                <span class="section-label">🔑 Accéder à mon compte</span>
+                <h2 class="section-title" id="loginTitle">Connexion</h2>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Connexion réussie ! (Simulation)')" class="p-4 rounded-4 shadow-lg bg-white">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control rounded-pill" id="loginEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label fw-semibold">Mot de passe</label>
+                    <input type="password" class="form-control rounded-pill" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-hero btn-hero-primary w-100">Se connecter</button>
+                <p class="text-center mt-3"><small>Pas encore de compte ? <a href="#" onclick="navigateTo('register')" style="color:var(--orange);">Inscrivez-vous</a></small></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== PAGE INSCRIPTION ========== -->
+    <section class="page-section" id="page-register" aria-labelledby="registerTitle">
+        <div class="container py-5" style="padding-top:140px !important; max-width:550px;">
+            <div class="text-center mb-4">
+                <span class="section-label">🎉 Rejoignez-nous</span>
+                <h2 class="section-title" id="registerTitle">Inscription</h2>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Inscription réussie ! (Simulation)')" class="p-4 rounded-4 shadow-lg bg-white">
+                <div class="mb-3">
+                    <label for="regName" class="form-label fw-semibold">Nom complet</label>
+                    <input type="text" class="form-control rounded-pill" id="regName" placeholder="Votre nom" required>
+                </div>
+                <div class="mb-3">
+                    <label for="regEmail" class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control rounded-pill" id="regEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="regPassword" class="form-label fw-semibold">Mot de passe</label>
+                    <input type="password" class="form-control rounded-pill" id="regPassword" placeholder="••••••••" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-hero btn-hero-primary w-100">Créer mon compte</button>
+                <p class="text-center mt-3"><small>Déjà un compte ? <a href="#" onclick="navigateTo('login')" style="color:var(--orange);">Connectez-vous</a></small></p>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer-section" aria-label="Pied de page">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <h5><i class="bi bi-egg-fried me-2" style="color:var(--orange);"></i>Béla Cuisine</h5>
+                <p style="font-size:0.9rem;">La plateforme de référence pour les recettes africaines authentiques. Cuisinez, partagez, savourez.</p>
+                <div class="footer-social mt-3">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h5>Liens rapides</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="navigateTo('home')">Accueil</a></li>
+                    <li><a href="#" onclick="navigateTo('recipes')">Recettes</a></li>
+                    <li><a href="#" onclick="navigateTo('categories')">Catégories</a></li>
+                    <li><a href="#" onclick="navigateTo('about')">À propos</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h5>Aide</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h5>Newsletter</h5>
+                <form onsubmit="event.preventDefault(); alert('Inscription newsletter ! (Simulation)')" class="d-flex gap-2">
+                    <input type="email" class="form-control rounded-pill" placeholder="votre@email.com" required aria-label="Email newsletter">
+                    <button type="submit" class="btn btn-newsletter" style="padding:10px 18px;">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p class="mb-0">© 2026 Béla Cuisine. Tous droits réservés. Design premium — Fait avec ❤️ pour la cuisine africaine.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bouton retour en haut -->
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut" title="Retour en haut">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+</script>
+<script>
+    (function() {
+        // ==================== DONNÉES FICTIVES ====================
+        const allRecipes = [
+            { id: 1, name: 'Attiéké Poisson', category: 'ivoirienne', type: 'Plat', difficulty: 'Moyen',
+                duration: '45 min', servings: 4, image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=350&fit=crop&q=80',
+                description: 'Le célèbre attiéké ivoirien accompagné de poisson grillé, tomates et oignons.',
+                ingredients: ['500g attiéké', '4 filets de poisson', '3 tomates', '2 oignons', '1 citron',
+                    'Piment frais', 'Huile', 'Sel'
+                ],
+                steps: ['Cuire l\'attiéké à la vapeur', 'Assaisonner le poisson et le griller',
+                    'Préparer la sauce tomate-oignon', 'Dresser et servir avec du citron'
+                ],
+                nutrition: { calories: '420 kcal', proteines: '32g', glucides: '45g', lipides: '12g' },
+                comments: [{ author: 'Koffi A.', text: 'Un régal ! Très fidèle à la recette traditionnelle.',
+                    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&q=80' },
+                    { author: 'Marie D.', text: 'Facile et délicieux, toute la famille a adoré.',
+                        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&q=80' }
+                ] },
+            { id: 2, name: 'Poulet DG', category: 'camerounaise', type: 'Plat', difficulty: 'Moyen',
+                duration: '60 min', servings: 6, image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&h=350&fit=crop&q=80',
+                description: 'Le célèbre Poulet Directeur Général camerounais, riche et savoureux.',
+                ingredients: ['1 poulet entier', '4 bananes plantains', '3 carottes', '200g haricots verts',
+                    '2 poivrons', 'Ail, gingembre', 'Huile de palme'
+                ],
+                steps: ['Découper et faire revenir le poulet', 'Ajouter les légumes',
+                    'Cuire les plantains séparément', 'Mélanger et mijoter 30 min'
+                ],
+                nutrition: { calories: '580 kcal', proteines: '40g', glucides: '50g', lipides: '22g' },
+                comments: [{ author: 'Paul B.', text: 'Le meilleur Poulet DG que j\'ai jamais fait !',
+                    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&q=80' }] },
+            { id: 3, name: 'Mafé', category: 'senegalaise', type: 'Plat', difficulty: 'Facile', duration: '50 min',
+                servings: 6, image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=350&fit=crop&q=80',
+                description: 'Un délicieux ragoût à la pâte d\'arachide, typique du Sénégal.',
+                ingredients: ['1kg viande de bœuf', '200g pâte d\'arachide', '3 tomates', '2 oignons',
+                    'Carottes, patates douces', 'Bouillon', 'Huile'
+                ],
+                steps: ['Faire revenir la viande', 'Ajouter la pâte d\'arachide diluée',
+                    'Incorporer les légumes', 'Laisser mijoter 40 min'
+                ],
+                nutrition: { calories: '550 kcal', proteines: '38g', glucides: '30g', lipides: '30g' },
+                comments: [{ author: 'Fatou N.', text: 'Mon plat préféré ! La sauce est onctueuse à souhait.',
+                    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&q=80' }] },
+            { id: 4, name: 'Thiéboudienne', category: 'senegalaise', type: 'Plat', difficulty: 'Difficile',
+                duration: '90 min', servings: 8,
+                image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&h=350&fit=crop&q=80',
+                description: 'Le plat national sénégalais : riz au poisson et légumes.',
+                ingredients: ['1.5kg poisson', '500g riz brisé', 'Tomates concentrées', 'Manioc', 'Carottes',
+                    'Chou', 'Piment'
+                ],
+                steps: ['Préparer la farce du poisson', 'Frire le poisson',
+                    'Cuire le riz dans le bouillon', 'Assembler et servir'
+                ],
+                nutrition: { calories: '620 kcal', proteines: '45g', glucides: '65g', lipides: '18g' },
+                comments: [] },
+            { id: 5, name: 'Kedjenou', category: 'ivoirienne', type: 'Plat', difficulty: 'Facile', duration: '70 min',
+                servings: 4, image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500&h=350&fit=crop&q=80',
+                description: 'Poulet mijoté à l\'étouffée avec des épices ivoiriennes.',
+                ingredients: ['1 poulet', '4 tomates', '3 oignons', 'Ail', 'Gingembre', 'Piment', 'Feuilles de laurier'],
+                steps: ['Mettre tous les ingrédients dans une cocotte', 'Fermer hermétiquement',
+                    'Cuire à feu doux 60 min sans ouvrir', 'Servir avec de l\'attiéké'
+                ],
+                nutrition: { calories: '400 kcal', proteines: '35g', glucides: '10g', lipides: '22g' }, comments: [] },
+            { id: 6, name: 'Sauce Graine', category: 'ivoirienne', type: 'Plat', difficulty: 'Moyen',
+                duration: '80 min', servings: 6,
+                image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=500&h=350&fit=crop&q=80',
+                description: 'Sauce onctueuse aux graines de palme, servie avec du riz.',
+                ingredients: ['Graines de palme', 'Viande de bœuf', 'Poisson fumé', 'Crabes', 'Piment', 'Oignons'],
+                steps: ['Extraire le jus des graines', 'Cuire la viande', 'Ajouter le jus et mijoter',
+                    'Incorporer le poisson et les crabes'
+                ], nutrition: { calories: '500 kcal', proteines: '30g', glucides: '25g', lipides: '32g' },
+                comments: [] },
+            { id: 7, name: 'Foufou', category: 'ivoirienne', type: 'Plat', difficulty: 'Difficile', duration: '40 min',
+                servings: 4, image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&h=350&fit=crop&q=80',
+                description: 'Pâte de manioc ou banane plantain pilée, accompagnement traditionnel.',
+                ingredients: ['1kg manioc', '500g bananes plantains', 'Eau', 'Sel'],
+                steps: ['Éplucher et cuire le manioc et les bananes', 'Piler jusqu\'à obtenir une pâte lisse',
+                    'Former des boules', 'Servir avec une sauce'
+                ], nutrition: { calories: '350 kcal', proteines: '4g', glucides: '80g', lipides: '1g' },
+            comments: [] },
+            { id: 8, name: 'Ndolé', category: 'camerounaise', type: 'Plat', difficulty: 'Moyen', duration: '55 min',
+                servings: 6, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&h=350&fit=crop&q=80',
+                description: 'Plat camerounais aux feuilles amères et arachides.',
+                ingredients: ['Feuilles de ndolé', '500g viande', '200g arachides', 'Oignons', 'Ail', 'Huile'],
+                steps: ['Laver et blanchir les feuilles', 'Griller et piler les arachides',
+                    'Cuire la viande', 'Mélanger et mijoter'
+                ], nutrition: { calories: '480 kcal', proteines: '35g', glucides: '18g', lipides: '28g' },
+            comments: [] },
+            { id: 9, name: 'Alloco Poulet', category: 'ivoirienne', type: 'Street Food', difficulty: 'Facile',
+                duration: '30 min', servings: 2,
+                image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&h=350&fit=crop&q=80',
+                description: 'Bananes plantains frites avec poulet épicé, street food ivoirienne.',
+                ingredients: ['4 bananes plantains', '2 cuisses de poulet', 'Piment', 'Sel', 'Huile de friture'],
+                steps: ['Découper les plantains et les frire', 'Griller le poulet épicé',
+                    'Servir avec une sauce pimentée'
+                ], nutrition: { calories: '450 kcal', proteines: '28g', glucides: '55g', lipides: '16g' },
+            comments: [] },
+            { id: 10, name: 'Garba Premium', category: 'ivoirienne', type: 'Street Food', difficulty: 'Facile',
+                duration: '20 min', servings: 1,
+                image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&h=350&fit=crop&q=80',
+                description: 'Attiéké servi avec du thon, œuf dur et condiments, revisité en version premium.',
+                ingredients: ['Attiéké', 'Thon', 'Œuf', 'Tomate', 'Oignon', 'Piment', 'Cube Maggi'],
+                steps: ['Réhydrater l\'attiéké', 'Émietter le thon', 'Ajouter les condiments', 'Mélanger et servir'],
+                nutrition: { calories: '380 kcal', proteines: '25g', glucides: '40g', lipides: '14g' }, comments: [] },
+            { id: 11, name: 'Riz Jollof', category: 'senegalaise', type: 'Plat', difficulty: 'Moyen', duration: '50 min',
+                servings: 6, image: 'https://images.unsplash.com/photo-1590599664649-2c9a18f0a21b?w=500&h=350&fit=crop&q=80',
+                description: 'Riz épicé à la tomate, star de la cuisine ouest-africaine.',
+                ingredients: ['500g riz', 'Tomates', 'Poivrons', 'Oignons', 'Ail', 'Épices', 'Bouillon'],
+                steps: ['Préparer la sauce tomate', 'Ajouter le riz', 'Cuire à feu doux', 'Laisser reposer'],
+                nutrition: { calories: '400 kcal', proteines: '10g', glucides: '70g', lipides: '8g' }, comments: [] },
+            { id: 12, name: 'Poulet Yassa', category: 'senegalaise', type: 'Plat', difficulty: 'Moyen',
+                duration: '60 min', servings: 4,
+                image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&h=350&fit=crop&q=80',
+                description: 'Poulet mariné au citron et oignons caramélisés.',
+                ingredients: ['Poulet', 'Citrons', 'Oignons', 'Moutarde', 'Ail', 'Huile'],
+                steps: ['Mariner le poulet au citron', 'Griller le poulet', 'Caraméliser les oignons', 'Assembler'],
+                nutrition: { calories: '430 kcal', proteines: '36g', glucides: '15g', lipides: '24g' }, comments: [] },
+            { id: 13, name: 'Soupe Kandja', category: 'senegalaise', type: 'Entrée', difficulty: 'Facile',
+                duration: '40 min', servings: 4,
+                image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&h=350&fit=crop&q=80',
+                description: 'Soupe sénégalaise au gombo et huile de palme.',
+                ingredients: ['Gombos', 'Huile de palme', 'Poisson', 'Oignons', 'Piment'],
+                steps: ['Couper les gombos', 'Cuire avec l\'huile de palme', 'Ajouter le poisson', 'Mijoter'],
+                nutrition: { calories: '250 kcal', proteines: '18g', glucides: '12g', lipides: '16g' }, comments: [] },
+            { id: 14, name: 'Couscous Togolais', category: 'togolaise', type: 'Plat', difficulty: 'Moyen',
+                duration: '55 min', servings: 6,
+                image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=500&h=350&fit=crop&q=80',
+                description: 'Couscous de maïs togolais avec sauce légumes et viande.',
+                ingredients: ['Farine de maïs', 'Viande', 'Tomates', 'Oignons', 'Épinards'],
+                steps: ['Préparer le couscous à la vapeur', 'Cuire la sauce', 'Assembler'],
+                nutrition: { calories: '460 kcal', proteines: '28g', glucides: '55g', lipides: '16g' }, comments: [] },
+            { id: 15, name: 'Dégué', category: 'beninoise', type: 'Dessert', difficulty: 'Facile', duration: '15 min',
+                servings: 2, image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&h=350&fit=crop&q=80',
+                description: 'Billes de mil au yaourt sucré, dessert rafraîchissant.',
+                ingredients: ['Billes de mil', 'Yaourt', 'Sucre', 'Vanille'],
+                steps: ['Mélanger les billes de mil avec le yaourt', 'Sucrer', 'Réfrigérer', 'Servir frais'],
+                nutrition: { calories: '200 kcal', proteines: '6g', glucides: '35g', lipides: '4g' }, comments: [] },
+            { id: 16, name: 'Bissap', category: 'senegalaise', type: 'Boisson', difficulty: 'Facile', duration: '20 min',
+                servings: 4, image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&h=350&fit=crop&q=80',
+                description: 'Boisson rafraîchissante aux fleurs d\'hibiscus.',
+                ingredients: ['Fleurs d\'hibiscus', 'Sucre', 'Eau', 'Menthe'],
+                steps: ['Faire bouillir les fleurs', 'Filtrer', 'Sucrer', 'Réfrigérer'],
+                nutrition: { calories: '80 kcal', proteines: '0g', glucides: '20g', lipides: '0g' }, comments: [] },
+            { id: 17, name: 'Gnamakoudji', category: 'ivoirienne', type: 'Boisson', difficulty: 'Facile',
+                duration: '10 min', servings: 2,
+                image: 'https://images.unsplash.com/photo-1546173159-315724a31696?w=500&h=350&fit=crop&q=80',
+                description: 'Jus de gingembre citronné, boisson énergisante ivoirienne.',
+                ingredients: ['Gingembre', 'Citron', 'Sucre', 'Eau'],
+                steps: ['Mixer le gingembre', 'Ajouter le jus de citron', 'Sucrer', 'Filtrer'],
+                nutrition: { calories: '60 kcal', proteines: '0g', glucides: '15g', lipides: '0g' }, comments: [] },
+            { id: 18, name: 'Pâté de Maïs', category: 'beninoise', type: 'Entrée', difficulty: 'Moyen',
+                duration: '35 min', servings: 4,
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&h=350&fit=crop&q=80',
+                description: 'Galettes de maïs béninoises, croustillantes à l\'extérieur.',
+                ingredients: ['Farine de maïs', 'Eau', 'Sel', 'Huile'],
+                steps: ['Mélanger la farine et l\'eau', 'Façonner des galettes', 'Frire'],
+                nutrition: { calories: '300 kcal', proteines: '5g', glucides: '50g', lipides: '10g' }, comments: [] },
+            { id: 19, name: 'Poisson Braisé', category: 'ivoirienne', type: 'Street Food', difficulty: 'Facile',
+                duration: '25 min', servings: 2,
+                image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=500&h=350&fit=crop&q=80',
+                description: 'Poisson grillé aux épices, servi avec alloco.',
+                ingredients: ['Poisson entier', 'Épices', 'Citron', 'Piment'],
+                steps: ['Assaisonner le poisson', 'Griller au charbon', 'Servir avec citron'],
+                nutrition: { calories: '320 kcal', proteines: '40g', glucides: '2g', lipides: '16g' }, comments: [] },
+            { id: 20, name: 'Banane Braisée', category: 'ivoirienne', type: 'Dessert', difficulty: 'Facile',
+                duration: '15 min', servings: 2,
+                image: 'https://images.unsplash.com/photo-1603052875302-d376b7c0638a?w=500&h=350&fit=crop&q=80',
+                description: 'Bananes plantains mûres grillées au feu de bois.',
+                ingredients: ['Bananes plantains bien mûres', 'Beurre', 'Sucre (optionnel)'],
+                steps: ['Griller les bananes', 'Badigeonner de beurre', 'Servir chaud'],
+                nutrition: { calories: '220 kcal', proteines: '2g', glucides: '48g', lipides: '4g' }, comments: [] }
+        ];
+
+        const categories = [
+            { name: 'Entrées', icon: '🥗', image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=400&fit=crop&q=80' },
+            { name: 'Plats', icon: '🍛', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop&q=80' },
+            { name: 'Desserts', icon: '🍰', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop&q=80' },
+            { name: 'Boissons', icon: '🍹', image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=400&fit=crop&q=80' },
+            { name: 'Street Food', icon: '🍢', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=400&fit=crop&q=80' },
+            { name: 'Cuisine ivoirienne', icon: '🇨🇮', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop&q=80' },
+            { name: 'Cuisine sénégalaise', icon: '🇸🇳', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=400&fit=crop&q=80' },
+            { name: 'Cuisine camerounaise', icon: '🇨🇲', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=400&fit=crop&q=80' },
+            { name: 'Cuisine togolaise', icon: '🇹🇬', image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=400&h=400&fit=crop&q=80' },
+            { name: 'Cuisine béninoise', icon: '🇧🇯', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop&q=80' },
+        ];
+
+        // ==================== FONCTIONS UTILITAIRES ====================
+        function renderRecipeCard(recipe) {
+            return `
+                <div class="col-sm-6 col-lg-4 col-xl-3" data-category="${recipe.category}">
+                    <div class="recipe-card card" onclick="window._openRecipeDetail(${recipe.id})" role="button" tabindex="0" aria-label="Voir la recette ${recipe.name}">
+                        <span class="recipe-badge">${recipe.type}</span>
+                        <span class="recipe-difficulty">${recipe.difficulty}</span>
+                        <img src="${recipe.image}" class="card-img-top" alt="${recipe.name}" loading="lazy">
+                        <div class="card-body">
+                            <h5 class="fw-bold card-title">${recipe.name}</h5>
+                            <p class="text-muted small mb-2">${recipe.description.substring(0,60)}...</p>
+                            <div class="recipe-meta mb-3">
+                                <span><i class="bi bi-clock"></i> ${recipe.duration}</span>
+                                <span><i class="bi bi-people"></i> ${recipe.servings} pers.</span>
+                            </div>
+                            <button class="btn-recipe">Voir la recette <i class="bi bi-arrow-right ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderCategoryCard(cat) {
+            return `
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="category-card" onclick="navigateTo('recipes')" role="button" tabindex="0" aria-label="Catégorie ${cat.name}">
+                        <img src="${cat.image}" alt="${cat.name}" loading="lazy">
+                        <div class="category-overlay">
+                            <h5>${cat.icon} ${cat.name}</h5>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // ==================== NAVIGATION SPA ====================
+        window.navigateTo = function(page) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            // Afficher la page demandée
+            const target = document.getElementById('page-' + page);
+            if (target) {
+                target.classList.add('active');
+                // Reset animation
+                target.style.animation = 'none';
+                target.offsetHeight;
+                target.style.animation = 'fadeSlideIn 0.5s ease forwards';
+            }
+            // Mettre à jour les liens actifs
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`.navbar-nav .nav-link[data-page="${page}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Fermer le menu mobile
+            const navbarCollapse = document.getElementById('navbarContent');
+            if (navbarCollapse.classList.contains('show')) {
+                bootstrap.Collapse.getInstance(navbarCollapse)?.hide();
+            }
+            // Mettre à jour le titre
+            const titles = { home: 'Accueil', recipes: 'Recettes', categories: 'Catégories', about: 'À propos',
+                contact: 'Contact', login: 'Connexion', register: 'Inscription', 'recipe-detail': 'Détail recette' };
+            document.title = `Béla Cuisine | ${titles[page] || 'Recettes Africaines Premium'}`;
+        };
+
+        // ==================== OUVERTURE DETAIL RECETTE ====================
+        window._openRecipeDetail = function(recipeId) {
+            const recipe = allRecipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+            const detailPage = document.getElementById('page-recipe-detail');
+            const content = document.getElementById('recipeDetailContent');
+            // Construire le HTML de détail
+            const commentsHTML = recipe.comments.length > 0 ? recipe.comments.map(c => `
+                <div class="comment-card d-flex gap-3">
+                    <img src="${c.avatar}" alt="${c.author}" class="comment-avatar" loading="lazy">
+                    <div><strong>${c.author}</strong><p class="mb-0 text-muted small">${c.text}</p></div>
+                </div>`).join('') :
+                '<p class="text-muted">Aucun commentaire pour le moment. Soyez le premier à donner votre avis !</p>';
+
+            const similarRecipes = allRecipes.filter(r => r.id !== recipe.id && r.category === recipe.category).slice(0,
+                4);
+
+            content.innerHTML = `
+                <nav aria-label="Fil d'ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#" onclick="navigateTo('home')">Accueil</a></li><li class="breadcrumb-item"><a href="#" onclick="navigateTo('recipes')">Recettes</a></li><li class="breadcrumb-item active">${recipe.name}</li></ol></nav>
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <img src="${recipe.image}" alt="${recipe.name}" class="detail-hero-img" loading="eager">
+                    </div>
+                    <div class="col-lg-5">
+                        <span class="section-label">${recipe.type} · ${recipe.category}</span>
+                        <h2 class="section-title" id="detailTitle">${recipe.name}</h2>
+                        <p>${recipe.description}</p>
+                        <div class="d-flex flex-wrap gap-3 mb-3">
+                            <span class="badge bg-success rounded-pill px-3 py-2"><i class="bi bi-clock"></i> ${recipe.duration}</span>
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2"><i class="bi bi-speedometer2"></i> ${recipe.difficulty}</span>
+                            <span class="badge bg-info rounded-pill px-3 py-2"><i class="bi bi-people"></i> ${recipe.servings} personnes</span>
+                        </div>
+                        <h5 class="fw-bold mt-3">Valeurs nutritionnelles</h5>
+                        <div class="row g-2 text-center small">
+                            <div class="col-3"><div class="p-2 rounded-3 bg-light"><strong>${recipe.nutrition.calories}</strong><br>Calories</div></div>
+                            <div class="col-3"><div class="p-2 rounded-3 bg-light"><strong>${recipe.nutrition.proteines}</strong><br>Protéines</div></div>
+                            <div class="col-3"><div class="p-2 rounded-3 bg-light"><strong>${recipe.nutrition.glucides}</strong><br>Glucides</div></div>
+                            <div class="col-3"><div class="p-2 rounded-3 bg-light"><strong>${recipe.nutrition.lipides}</strong><br>Lipides</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 mt-4">
+                    <div class="col-lg-6">
+                        <h4 class="fw-bold"><i class="bi bi-basket me-2" style="color:var(--orange);"></i>Ingrédients</h4>
+                        <ul class="ingredient-list list-unstyled">${recipe.ingredients.map(i => `<li><i class="bi bi-check-circle-fill me-2" style="color:var(--vert-fonce);"></i>${i}</li>`).join('')}</ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h4 class="fw-bold"><i class="bi bi-list-ol me-2" style="color:var(--orange);"></i>Étapes</h4>
+                        ${recipe.steps.map((s,idx) => `<div class="step-item"><span class="step-number">${idx+1}</span><span>${s}</span></div>`).join('')}
+                    </div>
+                </div>
+                <div class="mt-5">
+                    <h4 class="fw-bold"><i class="bi bi-chat-dots me-2" style="color:var(--orange);"></i>Commentaires</h4>
+                    ${commentsHTML}
+                </div>
+                <div class="mt-5">
+                    <h4 class="fw-bold mb-3">Recettes similaires</h4>
+                    <div class="row g-3">${similarRecipes.map(r => renderRecipeCard(r)).join('')}</div>
+                </div>
+            `;
+            // Afficher la page détail
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            detailPage.classList.add('active');
+            detailPage.style.animation = 'none';
+            detailPage.offsetHeight;
+            detailPage.style.animation = 'fadeSlideIn 0.5s ease forwards';
+            document.title = `Béla Cuisine | ${recipe.name}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(l => l.classList.remove('active'));
+        };
+
+        // ==================== REMPLISSAGE DES CONTENEURS ====================
+        function populateContainers() {
+            // Recettes populaires (6 premières)
+            const popularContainer = document.getElementById('popularRecipesContainer');
+            if (popularContainer) {
+                popularContainer.innerHTML = allRecipes.slice(0, 6).map(r => renderRecipeCard(r)).join('');
+            }
+            // Toutes les recettes
+            const allContainer = document.getElementById('allRecipesContainer');
+            if (allContainer) {
+                allContainer.innerHTML = allRecipes.map(r => renderRecipeCard(r)).join('');
+                // Mettre à jour le compteur
+                const countSpan = document.querySelector('#page-recipes .section-desc');
+                if (countSpan) countSpan.innerHTML = countSpan.innerHTML.replace('{{recipeCount}}', allRecipes.length);
+            }
+            // Catégories page accueil (6 premières)
+            const homeCatContainer = document.getElementById('homeCategoriesContainer');
+            if (homeCatContainer) {
+                homeCatContainer.innerHTML = categories.slice(0, 6).map(c => renderCategoryCard(c)).join('');
+            }
+            // Toutes les catégories
+            const allCatContainer = document.getElementById('allCategoriesContainer');
+            if (allCatContainer) {
+                allCatContainer.innerHTML = categories.map(c => renderCategoryCard(c)).join('');
+            }
+        }
+
+        // ==================== FILTRES RECETTES ====================
+        function initFilters() {
+            const filterBtns = document.querySelectorAll('#recipeFilters button');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    const cards = document.querySelectorAll('#allRecipesContainer [data-category]');
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = '';
+                            card.style.animation = 'fadeSlideIn 0.4s ease forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ==================== SCROLL ANIMATIONS (AOS) ====================
+        function initAOS() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('aos-visible');
+                        entry.target.classList.remove('aos-hidden');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.aos-hidden').forEach(el => observer.observe(el));
+            // Ajouter aos-hidden aux éléments qui en ont besoin
+            document.querySelectorAll('.recipe-card, .category-card, .testimonial-card, .stat-card').forEach(
+            el => {
+                if (!el.classList.contains('aos-hidden') && !el.classList.contains('aos-visible')) {
+                    el.classList.add('aos-hidden');
+                    observer.observe(el);
+                }
+            });
+        }
+
+        // ==================== COMPTEURS ====================
+        function initCounters() {
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const startTime = performance.now();
+
+                        function updateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            counter.textContent = Math.floor(eased * target);
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target;
+                            }
+                        }
+                        requestAnimationFrame(updateCounter);
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.6 });
+            document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+        }
+
+        // ==================== NAVBAR SCROLL ====================
+        function initNavbarScroll() {
+            const navbar = document.getElementById('mainNavbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // ==================== BACK TO TOP ====================
+        function initBackToTop() {
+            const btn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    btn.classList.add('visible');
+                } else {
+                    btn.classList.remove('visible');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // ==================== INITIALISATION ====================
+        function init() {
+            populateContainers();
+            initFilters();
+            initAOS();
+            initCounters();
+            initNavbarScroll();
+            initBackToTop();
+            // Ré-initialiser AOS après un petit délai pour les éléments dynamiques
+            setTimeout(initAOS, 300);
+        }
+
+        // Lancer quand le DOM est prêt
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // Ré-exécuter AOS après navigation
+        const origNavigateTo = window.navigateTo;
+        window.navigateTo = function(page) {
+            origNavigateTo(page);
+            setTimeout(initAOS, 400);
+            setTimeout(initCounters, 500);
+        };
+        const origOpenDetail = window._openRecipeDetail;
+        window._openRecipeDetail = function(id) {
+            origOpenDetail(id);
+            setTimeout(initAOS, 400);
+        };
+
+        console.log('🍽️ Béla Cuisine — Site statique premium initialisé avec succès.');
+        console.log('📊 ' + allRecipes.length + ' recettes fictives chargées.');
+        console.log('📂 ' + categories.length + ' catégories disponibles.');
+        console.log('✅ Prêt pour intégration Laravel.');
+    })();
+</script>
+</body>
+</html>
